@@ -709,10 +709,11 @@ function initGame() {
         customCursor: null
     });
     
-    // Initialize player data
-    playerPoints = parseInt(localStorage.getItem('playerPoints') || '0', 10);
-    unlockedThemes = JSON.parse(localStorage.getItem('unlockedThemes') || '{}');
-    // No automatic unlock for default theme
+// Initialize player data
+    const isFileProtocol = window.location.protocol === 'file:';
+    playerPoints = isFileProtocol ? 0 : parseInt(localStorage.getItem('playerPoints') || '0', 10);
+    unlockedThemes = isFileProtocol ? { default: true } : JSON.parse(localStorage.getItem('unlockedThemes') || '{}');
+    unlockedThemes.default = true;
     
     // Load saved theme if exists
     const savedData = localStorage.getItem('kitchenSlice_save');
@@ -1397,6 +1398,9 @@ function isThemeUnlocked(themeId) {
 }
 
 function savePlayerData() {
+    const isFileProtocol = window.location.protocol === 'file:';
+    if (isFileProtocol) return; // Skip saving in file:// protocol
+    
     const saveData = {
         points: playerPoints,
         unlockedThemes: unlockedThemes,
@@ -1597,6 +1601,9 @@ function showThemeMessage(msg, type = 'info') {
 
 // Load saved game data
 function loadPlayerData() {
+    const isFileProtocol = window.location.protocol === 'file:';
+    if (isFileProtocol) return; // Skip loading in file:// protocol
+    
     const savedData = localStorage.getItem('kitchenSlice_save');
     if (savedData) {
         try {
