@@ -712,7 +712,7 @@ function initGame() {
     // Initialize player data
     playerPoints = parseInt(localStorage.getItem('playerPoints') || '0', 10);
     unlockedThemes = JSON.parse(localStorage.getItem('unlockedThemes') || '{}');
-    unlockedThemes.default = true;
+    // No automatic unlock for default theme
     
     // Load saved theme if exists
     const savedData = localStorage.getItem('kitchenSlice_save');
@@ -904,6 +904,14 @@ function setupEventListeners() {
 // Game functions
 function startGame() {
     if (gameState.running) return;
+    
+    // Ensure current theme is unlocked; unlock default if not
+    if (!isThemeUnlocked(gameState.currentThemeId)) {
+        unlockedThemes.default = true;
+        gameState.currentThemeId = 'default';
+        savePlayerData();
+        updateStoreUI();
+    }
     
     // Reset game state
     gameState = {
