@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Kitchen Slice - Game memotong barang dapur dengan sistem pisau unik">
+    <meta name="theme-color" content="#0a0a0f">
+    <title>Kitchen Slice - Dapur Edition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Main Menu -->
+    <div class="main-menu" id="mainMenu">
+        <div class="menu-content">
+            <div class="menu-grid">
+                <div class="menu-hero">
+                    <div class="menu-badge">6 Levels · Daily Challenge · Special Items</div>
+                    <div class="menu-logo">
+                        <h1>🍽️ Kitchen Slice 🔪</h1>
+                        <p class="menu-subtitle">Dapur Edition</p>
+                    </div>
+                    <p class="menu-tagline">Swipe cepat, hindari item berbahaya, kumpulkan poin, unlock tema, selesaikan daily challenge!</p>
+                    <div class="menu-actions">
+                        <button class="menu-btn primary" id="menuStartBtn">
+                            <span>🎮</span>
+                            <span>Main Sekarang</span>
+                        </button>
+                        <button class="menu-btn ghost" id="menuInstructionsBtn">
+                            <span>📖</span>
+                            <span>How to Play</span>
+                        </button>
+                    </div>
+                    <div class="menu-highlight">
+                        <div class="stat">
+                            <div class="stat-title">Level Cap</div>
+                            <div class="stat-value">6</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-title">Tema</div>
+                            <div class="stat-value">3</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-title">Special Items</div>
+                            <div class="stat-value">3</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-title">Daily Challenge</div>
+                            <div class="stat-value">✅</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-panel">
+                    <div class="panel-header">
+                        <div>
+                            <p class="panel-label">Theme Store</p>
+                            <h3>Pilih & Unlock Tema</h3>
+                        </div>
+                        <div class="points-chip">Poin: <span id="playerPoints">0</span></div>
+                    </div>
+                    <div id="themeFeedback" class="store-feedback" aria-live="polite"></div>
+                    <div class="theme-grid">
+                        <div class="theme-card" id="theme-default">
+                            <div class="theme-icon">🍽️</div>
+                            <div class="theme-info">
+                                <h4>Default Dapur</h4>
+                                <p>Gratis, siap dimainkan.</p>
+                                <small>Status: <span class="theme-status">Unlocked</span></small>
+                            </div>
+                            <button class="theme-btn" data-theme="default">Use Theme</button>
+                        </div>
+                        <div class="theme-card" id="theme-cake">
+                            <div class="theme-icon">🎂</div>
+                            <div class="theme-info">
+                                <h4>Tema Kue</h4>
+                                <p>Manis tapi hati-hati bom gula!</p>
+                                <small>Harga: 2500 poin · <span class="theme-status">Locked</span></small>
+                            </div>
+                            <button class="theme-btn" data-theme="cake">Unlock / Use</button>
+                        </div>
+                        <div class="theme-card" id="theme-veggie">
+                            <div class="theme-icon">🥕</div>
+                            <div class="theme-info">
+                                <h4>Tema Sayuran</h4>
+                                <p>Segar, tapi ada hama berbahaya!</p>
+                                <small>Harga: 3000 poin · <span class="theme-status">Locked</span></small>
+                            </div>
+                            <button class="theme-btn" data-theme="veggie">Unlock / Use</button>
+                        </div>
+                    </div>
+                    <div class="daily-challenge-section">
+                        <div class="challenge-header">
+                            <h3>📅 Daily Challenge</h3>
+                        </div>
+                        <div class="challenge-content" id="dailyChallengeContent">
+                            <p class="challenge-description" id="challengeDescription">Loading challenge...</p>
+                            <div class="challenge-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="challengeProgressFill"></div>
+                                </div>
+                                <p class="progress-text" id="challengeProgressText">0 / 0</p>
+                            </div>
+                            <p class="challenge-reward">Reward: <span id="challengeReward">0</span> poin</p>
+                        </div>
+                    </div>
+                    <div class="menu-footer">
+                        <p>Swipe untuk memotong barang dapur!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Instructions Modal -->
+    <div class="instructions-modal" id="instructionsModal">
+        <div class="modal-content">
+            <h2>🎮 How to Play Kitchen Slice</h2>
+            <p class="instructions-intro">Pelajari cara bermain dan fitur-fitur seru dalam game ini!</p>
+            
+            <div class="instructions-grid">
+                <!-- Basic Gameplay -->
+                <div class="instruction-category">
+                    <h3>🎯 Basic Gameplay</h3>
+                    <div class="category-cards">
+                        <div class="instruction-card">
+                            <div class="card-icon">🖱️</div>
+                            <h4>Swipe dengan Mouse</h4>
+                            <p>Drag mouse untuk memotong item yang jatuh. Gunakan touch untuk mobile!</p>
+                        </div>
+                        <div class="instruction-card">
+                            <div class="card-icon">🍽️</div>
+                            <h4>Potong Item</h4>
+                            <p>Setiap item memberikan poin berbeda. Potong untuk mengumpulkan score!</p>
+                        </div>
+                        <div class="instruction-card danger">
+                            <div class="card-icon">💣</div>
+                            <h4>HINDARI BAHAYA!</h4>
+                            <p>Bom, Petasan, atau Hama - terkena 3x = Game Over!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Special Features -->
+                <div class="instruction-category">
+                    <h3>⭐ Special Features</h3>
+                    <div class="category-cards">
+                        <div class="instruction-card gold">
+                            <div class="card-icon">⭐</div>
+                            <h4>Gold Items</h4>
+                            <p>Bonus poin besar (100) dan combo multiplier!</p>
+                        </div>
+                        <div class="instruction-card rainbow">
+                            <div class="card-icon">🌈</div>
+                            <h4>Rainbow Items</h4>
+                            <p>Poin besar + combo boost + 2x multiplier!</p>
+                        </div>
+                        <div class="instruction-card">
+                            <div class="card-icon">⚡</div>
+                            <h4>Power-ups</h4>
+                            <p>Speed Boost & Freeze untuk tantangan ekstra!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Progression -->
+                <div class="instruction-category">
+                    <h3>📈 Progression System</h3>
+                    <div class="category-cards">
+                        <div class="instruction-card">
+                            <div class="card-icon">⚡</div>
+                            <h4>Combo System</h4>
+                            <p>Potong berurutan dalam 0.5 detik untuk multiplier!</p>
+                        </div>
+                        <div class="instruction-card">
+                            <div class="card-icon">📈</div>
+                            <h4>Level Up</h4>
+                            <p>Naik level setiap 1000 poin. Item lebih cepat & bahaya!</p>
+                        </div>
+                        <div class="instruction-card">
+                            <div class="card-icon">🎨</div>
+                            <h4>Unlock Themes</h4>
+                            <p>Kumpulkan poin untuk tema Kue & Sayuran!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Advanced -->
+                <div class="instruction-category">
+                    <h3>🎵 Advanced Features</h3>
+                    <div class="category-cards">
+                        <div class="instruction-card">
+                            <div class="card-icon">📅</div>
+                            <h4>Daily Challenge</h4>
+                            <p>Tantangan harian dengan reward poin bonus!</p>
+                        </div>
+                        <div class="instruction-card">
+                            <div class="card-icon">🎵</div>
+                            <h4>Musik & Audio</h4>
+                            <p>Pilih musik favorit & toggle sound effects!</p>
+                        </div>
+                        <div class="instruction-card warning">
+                            <div class="card-icon">💥</div>
+                            <h4>Game Over</h4>
+                            <p>Cooldown 3 detik + pesan hukuman unik!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="instructions-footer">
+                <p>💡 <strong>Pro Tip:</strong> Mainkan dengan tema berbeda untuk pengalaman yang unik!</p>
+            </div>
+            
+            <button class="close-btn" id="closeInstructionsBtn">Mulai Bermain! 🎮</button>
+        </div>
+    </div>
+
+    <!-- Game Container -->
+    <div class="game-container" id="gameContainer" style="display: none;">
+        <div class="game-wrapper">
+            <div class="game-header">
+                <div class="header-top">
+                    <h1>🍽️ Kitchen Slice 🔪</h1>
+                    <div class="header-controls">
+                        <div class="music-select-wrapper">
+                            <select class="music-select" id="musicSelect" title="Pilih Musik">
+                                <!-- Options akan diisi oleh JavaScript -->
+                            </select>
+                        </div>
+                        <button id="audioToggleBtn" title="Toggle Audio">🔊</button>
+                        <button id="pauseBtn">Pause</button>
+                        <button id="menuBtn">Main Menu</button>
+                    </div>
+                </div>
+                <div class="score-board">
+                    <div class="score-item">
+                        <span class="score-label">Score</span>
+                        <span class="score-value" id="score">0</span>
+                    </div>
+                    <div class="score-item">
+                        <span class="score-label">Combo</span>
+                        <span class="score-value" id="combo">0</span>
+                    </div>
+                    <div class="score-item">
+                        <span class="score-label">Level</span>
+                        <span class="score-value" id="level">1</span>
+                    </div>
+                    <div class="score-item">
+                        <span class="score-label">Missed</span>
+                        <span class="score-value" id="missed">0</span>
+                    </div>
+                </div>
+                <div class="health-section">
+                    <div class="health-header">
+                        <span class="health-icon">💣</span>
+                        <span class="health-label">Hits: <span id="knifeHits">0</span>/3</span>
+                    </div>
+                    <div class="health-bar-container">
+                        <div class="health-bar" id="healthBar"></div>
+                    </div>
+                </div>
+            </div>
+            <canvas id="gameCanvas"></canvas>
+            <div class="game-over" id="gameOver">
+                <div class="game-over-content">
+                    <h2>💥 Game Over!</h2>
+                    <p class="final-score">Final Score: <span id="finalScore">0</span></p>
+                    
+                    <div class="punishment-section">
+                        <div class="punishment-message" id="punishmentMessage">
+                            <span class="punishment-icon">😢</span>
+                            <p id="punishmentText">Kamu kalah! Coba lagi!</p>
+                        </div>
+                        
+                        <div class="game-stats">
+                            <div class="stat-item">
+                                <span class="stat-label">Combo Tertinggi</span>
+                                <span class="stat-value" id="maxCombo">0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Item Terlewat</span>
+                                <span class="stat-value" id="totalMissed">0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Level Tercapai</span>
+                                <span class="stat-value" id="finalLevel">1</span>
+                            </div>
+                        </div>
+                        
+                        <div class="cooldown-timer" id="cooldownTimer">
+                            <p>⏱️ Tunggu <span id="cooldownCount">3</span> detik sebelum main lagi...</p>
+                        </div>
+                    </div>
+                    
+                    <div class="game-over-buttons">
+                        <button id="restartBtn" disabled>Play Again</button>
+                        <button id="backToMenuBtn">Main Menu</button>
+                    </div>
+                </div>
+            </div>
+            <div class="instructions">
+                <div class="instruction-card">
+                    <span class="inst-icon">👆</span>
+                    <p>Tap & drag untuk memotong item! (Mouse/Touch)</p>
+                </div>
+                <div class="instruction-card" id="dangerousItemCard">
+                    <span class="inst-icon" id="dangerousItemIcon">💣</span>
+                    <p id="dangerousItemText">HINDARI BOM! Terkena 3 kali = Game Over</p>
+                </div>
+                <div class="instruction-card">
+                    <span class="inst-icon">⭐</span>
+                    <p>Potong gold items untuk bonus besar!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
+
