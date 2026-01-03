@@ -711,10 +711,13 @@ function initGame() {
     
 // Initialize player data
     const isFileProtocol = window.location.protocol === 'file:';
+    const isGitHubPages = window.location.hostname.includes('github.io');
     playerPoints = isFileProtocol ? 0 : parseInt(localStorage.getItem('playerPoints') || '0', 10);
-    unlockedThemes = isFileProtocol ? { default: true } : JSON.parse(localStorage.getItem('unlockedThemes') || '{}');
-    unlockedThemes.default = true;
-    
+    if (isGitHubPages) {
+        unlockedThemes = { default: true }; // Reset to default only for GitHub Pages
+    } else {
+        unlockedThemes = isFileProtocol ? { default: true } : JSON.parse(localStorage.getItem('unlockedThemes') || '{}');
+    }
     // Load saved theme if exists
     const savedData = localStorage.getItem('kitchenSlice_save');
     if (savedData) {
@@ -1541,11 +1544,14 @@ function updateStoreUI() {
         { id: 'veggie', el: document.getElementById('theme-veggie'), cost: themeConfigs.veggie.cost }
     ];
 
+    console.log('unlockedThemes:', unlockedThemes); // Debug log
+
     themeCards.forEach((card) => {
         if (!card.el) return;
         const statusEl = card.el.querySelector('.theme-status');
         const btn = card.el.querySelector('.theme-btn');
         const unlocked = isThemeUnlocked(card.id);
+        console.log(`Theme ${card.id} unlocked:`, unlocked); // Debug log
         if (unlocked) {
             card.el.classList.remove('locked');
             if (statusEl) statusEl.textContent = 'Unlocked';
